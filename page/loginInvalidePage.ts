@@ -12,6 +12,7 @@ export class LoginPage {
         inputEmail: () => this.page.locator("#champ-email"),
         inputPassword: () => this.page.locator("#champ-password"),
         buttonClick: () => this.page.getByRole("button", { name: "Se connecter" }),
+        getMsg: () => this.page.locator("[data-testid='message-erreur']")
        
     }
 
@@ -23,6 +24,9 @@ export class LoginPage {
     }
     async clickerSeconnecter() {
         await this.elements.buttonClick().click()
+    }
+    getMessageErreur(){
+        return this.elements.getMsg()
     }
     
 }
