@@ -1,18 +1,17 @@
 import { test, expect } from "@playwright/test"
-import { LoginPage } from "../page/loginValidePage"
+import { LoginPage } from "../page/loginInvalidePage"
 import { HomePage } from "../page/homePage"
 
 let hp: HomePage
 let lp: LoginPage
 
-test("seConneceter", async ({ page }) => {
+test("login_invalide", async ({ page }) => {
     lp = new LoginPage(page)
     hp = new HomePage(page)
     await page.goto("https://adjuge.thrundrz.fr/")
     await hp.clickSeconnecter()
-    await lp.saisirEmail("membre2@adjuge.test")
+    await lp.saisirEmail("faux@adjuge.test")
     await lp.saisirPassword("Password123!")
     await lp.clickerSeconnecter()
-    await expect (page).toHaveURL("https://adjuge.thrundrz.fr/")
-    await expect (hp.getSeDeconnecterBtn()).toBeVisible()
+    await expect (lp.getMessageErreur()).toBeVisible()
 })
